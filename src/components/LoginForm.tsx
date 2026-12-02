@@ -145,35 +145,6 @@ export default function LoginForm({ theme, onLoginSuccess }: LoginFormProps) {
     }, 300);
   };
 
-  const handleDemoLogin = () => {
-    setEmail('supervisor@austen.demo');
-    setLoading(true);
-    setError(null);
-
-    const demoUser: User = {
-      uid: 'usr_admin',
-      email: 'supervisor@austen.demo',
-      displayName: 'supervisor',
-      role: 'admin',
-      createdAt: new Date().toISOString(),
-    };
-
-    setSuccess(true);
-    if (rememberMe) {
-      localStorage.setItem(STORAGE_KEYS.SAVED_EMAIL, demoUser.email);
-    }
-
-    if (loginTimerRef.current) {
-      clearTimeout(loginTimerRef.current);
-    }
-
-    loginTimerRef.current = setTimeout(() => {
-      if (!isMountedRef.current) return;
-      onLoginSuccess(demoUser);
-      setLoading(false);
-    }, 300);
-  };
-
   return (
     <div className="flex flex-col items-center w-full max-w-md px-4">
       {/* Centered Login Card */}
@@ -308,16 +279,6 @@ export default function LoginForm({ theme, onLoginSuccess }: LoginFormProps) {
                 →
               </span>
             )}
-          </button>
-
-          <button
-            id="demo-quick-login-btn"
-            type="button"
-            onClick={handleDemoLogin}
-            disabled={loading || success}
-            className="w-full py-2.5 px-4 rounded-xl font-mono text-xs font-semibold tracking-wider uppercase text-indigo-300 bg-indigo-500/10 border border-indigo-500/30 hover:bg-indigo-500/20 hover:border-indigo-400/60 hover:text-indigo-200 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:pointer-events-none select-none"
-          >
-            Acessar Demo (1 clique)
           </button>
         </form>
       </motion.div>
