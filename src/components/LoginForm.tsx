@@ -14,7 +14,6 @@ import {
   isUserAdmin,
 } from '../utils/authHelpers';
 import { logger } from '../lib/logger';
-import LoginLogoPcbBackdrop from './LoginLogoPcbBackdrop';
 
 interface LoginFormProps {
   theme: Theme;
@@ -193,20 +192,18 @@ export default function LoginForm({ theme, onLoginSuccess }: LoginFormProps) {
         {/* Color accent highlights - AUSTEN INDIGO */}
         <div id="card-top-accent" className="absolute top-0 left-0 right-0 h-[3px] bg-[#6366F1]" />
 
-        {/* Space for Custom SVG Logo in card header */}
         <div
-          className="flex flex-col items-center justify-center text-center relative overflow-hidden mb-6 mt-1 min-h-[168px] rounded-xl bg-[#080a0f] py-8 border border-[#151924]"
+          className="flex flex-col items-center justify-center text-center relative overflow-hidden mb-6 mt-1 rounded-xl bg-neutral-950/40 py-6 border border-neutral-800/60"
           id="logo-header"
         >
-          <LoginLogoPcbBackdrop />
           <div className="flex flex-col items-center justify-center text-center relative z-10 select-none">
             <img
               src="/austen_logo_white.png"
               alt="Austen"
-              className="h-10 w-auto object-contain mb-1.5 drop-shadow-[0_2px_10px_rgba(5,6,9,0.95)]"
+              className="h-10 w-auto object-contain mb-1.5"
             />
             <span
-              className="text-xs font-bold tracking-[0.3em] text-[#818CF8] uppercase drop-shadow-[0_2px_8px_rgba(5,6,9,0.95)]"
+              className="text-xs font-bold tracking-[0.3em] text-[#818CF8] uppercase"
               id="login-producao-subtitle"
             >
               BI
