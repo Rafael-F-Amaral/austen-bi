@@ -1,0 +1,13 @@
+services:
+  austen_analise:
+    container_name: austen_analise_v110
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY}
+        VITE_ALLOWED_SSO_ORIGINS: ${VITE_ALLOWED_SSO_ORIGINS:-}
+    ports:
+      - "3002:80"
+    restart: unless-stopped
