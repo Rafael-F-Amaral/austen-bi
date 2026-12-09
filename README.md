@@ -3,7 +3,7 @@
 Painel analítico e de cronoanálise industrial em tempo real para acompanhamento de cadência, desempenho por operador, refugos e balanceamento de materiais.
 
 > **Estudo de Caso completo:** [Leia a história, arquitetura e decisões técnicas](./CASE_STUDY.md)  
-> **Demo ao Vivo:** *(em breve — link da versão interativa online)*
+> **Vídeo de Demonstração (YouTube):** [Assistir no YouTube](https://youtu.be/aCb2ROVGdbQ)
 
 ---
 
