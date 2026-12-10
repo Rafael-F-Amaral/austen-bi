@@ -42,6 +42,16 @@ describe('authStorage', () => {
     expect(restored?.role).toBe('user');
   });
 
+  it('fails closed when email is missing or role is invalid/absent', () => {
+    localStorage.setItem('auth_uid', 'usr_no_email');
+    expect(getLocalSessionUser()).toBeNull();
+
+    localStorage.setItem('auth_email', 'operador@austen.demo');
+    localStorage.removeItem('auth_role');
+    const restored = getLocalSessionUser();
+    expect(restored?.role).toBe('user');
+  });
+
   it('clears all auth_* keys when passed null', () => {
     setLocalSessionUser({
       uid: 'usr_1',

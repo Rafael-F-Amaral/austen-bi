@@ -23,7 +23,7 @@ Em operações onde os cálculos de produção ficam presos em planilhas complex
 
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS, Recharts
 - **Persistência (Modo Portfólio):** Dados simulados em memória, `localStorage` e cache IndexedDB (zero dependência de banco externo para demonstração)
-- **Qualidade:** Tipagem estrita (`tsc --noEmit`), ESLint sem warnings e **30 testes automatizados** com Vitest
+- **Qualidade:** Tipagem estrita (`tsc --noEmit`), ESLint sem warnings e **31 testes automatizados** com Vitest
 
 ---
 

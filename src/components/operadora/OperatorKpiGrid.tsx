@@ -13,7 +13,7 @@ export const OperatorKpiGrid: React.FC<OperatorKpiGridProps> = ({ metrics }) => 
       <div className="bg-[#090C13]/95 border border-zinc-800/90 rounded-xl p-5 shadow-lg flex flex-col justify-between">
         <div className="text-zinc-400 mb-2">
           <span className="text-[11px] font-bold uppercase tracking-wider font-sans">
-            Ritmo da Operadora
+            Ritmo do Operador
           </span>
         </div>
         <div>

@@ -89,7 +89,7 @@ export const AuxiliaryCharts: React.FC<AuxiliaryChartsProps> = ({
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
       {/* GRÁFICO 1: EVOLUÇÃO DIÁRIA DA PRODUÇÃO AUXILIAR */}
       <div className="p-4 sm:p-5 bg-[#090C13] border border-zinc-800/80 rounded-xl relative overflow-hidden">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h3 className="text-sm font-mono font-bold uppercase tracking-wider text-zinc-200">
               Volume Diário // Operações Auxiliares

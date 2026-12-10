@@ -90,9 +90,9 @@ export const OperatorFilterBar: React.FC<OperatorFilterBarProps> = ({
           </select>
         </div>
 
-        {/* OPERADORA */}
+        {/* OPERADOR */}
         <div className="flex items-center gap-1.5">
-          <span className="text-zinc-400 font-medium text-xs whitespace-nowrap">Operadora:</span>
+          <span className="text-zinc-400 font-medium text-xs whitespace-nowrap">Operador:</span>
           <select
             value={selectedOperator}
             onChange={(e) => {

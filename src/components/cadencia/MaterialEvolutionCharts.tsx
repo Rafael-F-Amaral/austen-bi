@@ -46,12 +46,12 @@ export const MaterialEvolutionCharts: React.FC<MaterialEvolutionChartsProps> = (
     <div className="space-y-6">
       {/* BARRA DE CONTROLE DOS GRÁFICOS: SELETOR DE MATERIAL */}
       <div className="bg-[#090C13]/95 border border-zinc-800/90 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm backdrop-blur-md">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 w-full sm:w-auto">
           <span className="text-zinc-400 font-medium text-xs whitespace-nowrap">Material:</span>
           <select
             value={selectedMaterial}
             onChange={(e) => onMaterialChange(e.target.value)}
-            className="bg-zinc-900 border border-zinc-700/80 hover:border-[#6366F1]/80 text-zinc-100 rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#6366F1] cursor-pointer font-medium text-xs transition-colors min-w-[280px] max-w-[420px] truncate"
+            className="bg-zinc-900 border border-zinc-700/80 hover:border-[#6366F1]/80 text-zinc-100 rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#6366F1] cursor-pointer font-medium text-xs transition-colors flex-1 min-w-0 sm:min-w-[280px] max-w-[420px] truncate"
           >
             {allMaterials.map((m) => (
               <option key={m} value={m}>

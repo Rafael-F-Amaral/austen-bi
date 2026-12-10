@@ -5,34 +5,45 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Mail, ShieldAlert, Loader2 } from 'lucide-react';
+import { Mail, Lock, ShieldAlert, Loader2 } from 'lucide-react';
 import type { User, Theme } from '../types';
 import { STORAGE_KEYS } from '../constants/navigation';
 import {
-  extractSsoEmailFromMessageData,
+  extractSsoPayloadFromMessageData,
+  getTrustedParentOrigin,
   isTrustedSsoOrigin,
   isUserAdmin,
 } from '../utils/authHelpers';
 import { logger } from '../lib/logger';
+import { isSupabaseConfigured } from '../lib/supabase';
 
 interface LoginFormProps {
   theme: Theme;
   onLoginSuccess: (user: User) => void;
 }
 
-function buildSsoSessionUser(userEmail?: string): User {
-  const cleanEmail = (userEmail?.trim() || 'supervisor@austen.demo').toLowerCase();
+const IS_DEMO_MODE =
+  !isSupabaseConfigured ||
+  import.meta.env.VITE_STANDALONE_DEMO === 'true' ||
+  import.meta.env.VITE_DEMO_MODE === 'true';
+
+const DEFAULT_DEMO_EMAIL = 'supervisor@austen.demo';
+
+function buildSessionUser(userEmail: string, verifiedRole?: string | null): User {
+  const cleanEmail = userEmail.trim().toLowerCase();
+  const safeIdSuffix = cleanEmail.replace(/[^a-z0-9]/g, '_').slice(0, 24) || 'user';
   return {
-    uid: 'usr_admin',
+    uid: `usr_${safeIdSuffix}`,
     email: cleanEmail,
-    displayName: cleanEmail.split('@')[0],
-    role: isUserAdmin(cleanEmail) ? 'admin' : 'user',
+    displayName: cleanEmail.split('@')[0] || 'usuario',
+    role: isUserAdmin(cleanEmail, verifiedRole) ? 'admin' : 'user',
     createdAt: new Date().toISOString(),
   };
 }
 
 export default function LoginForm({ theme, onLoginSuccess }: LoginFormProps) {
-  const [email, setEmail] = useState('supervisor@austen.demo');
+  const [email, setEmail] = useState(IS_DEMO_MODE ? DEFAULT_DEMO_EMAIL : '');
+  const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -53,36 +64,17 @@ export default function LoginForm({ theme, onLoginSuccess }: LoginFormProps) {
     };
   }, []);
 
-  // --- RECEPTOR DE SSO / PORTEIRO DO AUSTEN HUB ---
+  // Receptor de SSO via postMessage com validação estrita de origem
   useEffect(() => {
     try {
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: 'REQUEST_AUTH' }, '*');
-        window.parent.postMessage('ready', '*');
+        const targetOrigin = getTrustedParentOrigin();
+        if (targetOrigin) {
+          window.parent.postMessage({ type: 'REQUEST_AUTH' }, targetOrigin);
+        }
       }
     } catch (err) {
       logger.debug('[SSO] Falha ao notificar janela pai:', err);
-    }
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const hashParams = new URLSearchParams(window.location.hash.substring(1));
-
-    const ssoEmail =
-      urlParams.get('email') ||
-      urlParams.get('user') ||
-      hashParams.get('email') ||
-      hashParams.get('user');
-    const isSso =
-      urlParams.get('sso') === 'true' ||
-      urlParams.get('auto_login') === 'true' ||
-      hashParams.get('sso_active') === 'true';
-
-    if (ssoEmail && isSso) {
-      setEmail(ssoEmail);
-      const session = buildSsoSessionUser(ssoEmail);
-      if (isMountedRef.current) {
-        onLoginSuccess(session);
-      }
     }
 
     const handleMessage = (event: MessageEvent) => {
@@ -91,10 +83,10 @@ export default function LoginForm({ theme, onLoginSuccess }: LoginFormProps) {
         return;
       }
 
-      const mail = extractSsoEmailFromMessageData(event.data);
-      if (mail) {
-        setEmail(mail);
-        const session = buildSsoSessionUser(mail);
+      const payload = extractSsoPayloadFromMessageData(event.data);
+      if (payload) {
+        setEmail(payload.email);
+        const session = buildSessionUser(payload.email, payload.role);
         if (isMountedRef.current) {
           onLoginSuccess(session);
         }
@@ -114,18 +106,23 @@ export default function LoginForm({ theme, onLoginSuccess }: LoginFormProps) {
 
   const handleLogin = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    setLoading(true);
     setError(null);
 
-    const cleanEmail = (email.trim() || 'supervisor@austen.demo').toLowerCase();
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail || !cleanEmail.includes('@')) {
+      setError('Informe um e-mail corporativo válido.');
+      return;
+    }
 
-    const loggedUser: User = {
-      uid: 'usr_admin',
-      email: cleanEmail,
-      displayName: cleanEmail.split('@')[0],
-      role: 'admin',
-      createdAt: new Date().toISOString(),
-    };
+    if (!IS_DEMO_MODE && password.trim().length < 6) {
+      setError('Informe sua senha (mínimo de 6 caracteres) ou autentique-se via Austen Hub.');
+      return;
+    }
+
+    setLoading(true);
+
+    // Fail-closed: login local sem verificação de claims no servidor recebe apenas perfil 'user'
+    const loggedUser = buildSessionUser(cleanEmail, null);
 
     setSuccess(true);
     if (rememberMe) {
@@ -147,7 +144,6 @@ export default function LoginForm({ theme, onLoginSuccess }: LoginFormProps) {
 
   return (
     <div className="flex flex-col items-center w-full max-w-md px-4">
-      {/* Centered Login Card */}
       <motion.div
         id="login-card"
         initial={{ opacity: 0, y: 15 }}
@@ -160,7 +156,6 @@ export default function LoginForm({ theme, onLoginSuccess }: LoginFormProps) {
               : 'bg-white border-neutral-300/90 text-black shadow-2xl shadow-neutral-300/40 ring-1 ring-[#000000]/5 hover:border-[#6366F1]/40'
           }`}
       >
-        {/* Color accent highlights - AUSTEN INDIGO */}
         <div id="card-top-accent" className="absolute top-0 left-0 right-0 h-[3px] bg-[#6366F1]" />
 
         <div
@@ -182,7 +177,6 @@ export default function LoginForm({ theme, onLoginSuccess }: LoginFormProps) {
           </div>
         </div>
 
-        {/* Interactive feedback states */}
         <AnimatePresence mode="wait">
           {error && (
             <motion.div
@@ -212,7 +206,6 @@ export default function LoginForm({ theme, onLoginSuccess }: LoginFormProps) {
           )}
         </AnimatePresence>
 
-        {/* Log In Form */}
         <form onSubmit={handleLogin} className="space-y-4" id="login-form">
           <div className="space-y-1" id="email-field-container">
             <label
@@ -228,11 +221,12 @@ export default function LoginForm({ theme, onLoginSuccess }: LoginFormProps) {
               </div>
               <input
                 id="email"
-                type="text"
+                type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="supervisor@austen.demo"
+                placeholder="operador@austen.demo"
                 disabled={loading || success}
+                required
                 className={`block w-full pl-10 pr-4 py-2.5 rounded-lg border text-sm transition-all duration-300 focus:outline-none focus:ring-1
                   ${
                     isDark
@@ -243,7 +237,39 @@ export default function LoginForm({ theme, onLoginSuccess }: LoginFormProps) {
             </div>
           </div>
 
-          {/* Remember me checkbox */}
+          {!IS_DEMO_MODE && (
+            <div className="space-y-1" id="password-field-container">
+              <label
+                htmlFor="password"
+                className={`text-xs font-semibold uppercase tracking-wider transition-colors duration-300
+                  ${isDark ? 'text-neutral-400' : 'text-neutral-700'}`}
+              >
+                Senha
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500">
+                  <Lock className="h-4 w-4" />
+                </div>
+                <input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  disabled={loading || success}
+                  required
+                  minLength={6}
+                  className={`block w-full pl-10 pr-4 py-2.5 rounded-lg border text-sm transition-all duration-300 focus:outline-none focus:ring-1
+                    ${
+                      isDark
+                        ? 'bg-neutral-900 border-neutral-800 text-white placeholder-neutral-600 focus:border-[#6366F1] focus:ring-[#6366F1]'
+                        : 'bg-white border-neutral-300 hover:border-neutral-400 text-black placeholder-neutral-400 focus:border-[#6366F1] focus:ring-[#6366F1] shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)] focus:shadow-none'
+                    }`}
+                />
+              </div>
+            </div>
+          )}
+
           <div className="flex items-center gap-2 mt-1">
             <input
               type="checkbox"
@@ -267,7 +293,6 @@ export default function LoginForm({ theme, onLoginSuccess }: LoginFormProps) {
             disabled={loading || success}
             className="group w-full relative flex items-center justify-center gap-3 py-3 px-5 rounded-xl font-mono text-xs sm:text-sm font-bold tracking-[0.15em] uppercase text-zinc-100 bg-[#0E121B] border border-zinc-700/80 hover:border-[#6366F1] hover:text-white hover:bg-gradient-to-r hover:from-[#151924] hover:to-[#13142a] hover:shadow-[0_0_25px_rgba(99,102,241,0.25)] active:scale-[0.99] transition-all duration-300 cursor-pointer disabled:opacity-50 disabled:pointer-events-none mt-2 select-none overflow-hidden"
           >
-            {/* Subtle indigo indicator bar on left border */}
             <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 bg-[#6366F1] rounded-r group-hover:h-full transition-all duration-300" />
 
             <span className="text-center">Entrar no Sistema</span>

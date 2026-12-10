@@ -41,7 +41,7 @@ export const OperatorCharts: React.FC<OperatorChartsProps> = ({
             </span>
           </div>
           <div className="flex items-center gap-4 text-xs font-sans">
-            <span className="text-indigo-400 font-medium">Ritmo Operadora</span>
+            <span className="text-indigo-400 font-medium">Ritmo Operador</span>
             <span className="text-sky-400 font-medium">Média da Fábrica</span>
           </div>
         </div>
@@ -72,11 +72,11 @@ export const OperatorCharts: React.FC<OperatorChartsProps> = ({
                 wrapperStyle={{ paddingTop: '10px', fontSize: '11px', fontFamily: 'sans-serif' }}
               />
 
-              {/* Linha Indigo: Ritmo da Operadora */}
+              {/* Linha Indigo: Ritmo do Operador */}
               <Line
                 type="monotone"
                 dataKey="ritmoOperadora"
-                name="Operadora (PPH)"
+                name="Operador (PPH)"
                 stroke="#6366F1"
                 strokeWidth={3}
                 dot={{ fill: '#6366F1', r: 4, stroke: '#ffffff', strokeWidth: 1.5 }}

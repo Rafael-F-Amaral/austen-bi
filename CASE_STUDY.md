@@ -35,7 +35,7 @@ flowchart LR
 
 O maior desafio foi **simplificar dezenas de cálculos e métricas de cronoanálise na interface gráfica sem transformar a tela em uma "sopa de letrinhas"**. A regra foi traduzir cada indicador em gráficos limpos e tabelas objetivas para que qualquer pessoa da liderança batesse o olho e entendesse em segundos.
 
-Na parte técnica, o módulo conta com processamento analítico tipado em TypeScript, cache local para carregamento rápido de grandes volumes de registros e **30 testes automatizados** (Vitest) cobrindo as regras de cálculo.
+Na parte técnica, o módulo conta com processamento analítico tipado em TypeScript, cache local para carregamento rápido de grandes volumes de registros e **31 testes automatizados** (Vitest) cobrindo as regras de cálculo.
 
 ---
 

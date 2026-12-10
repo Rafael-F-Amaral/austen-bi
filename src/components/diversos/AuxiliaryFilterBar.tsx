@@ -130,9 +130,9 @@ export const AuxiliaryFilterBar: React.FC<AuxiliaryFilterBarProps> = ({
           </select>
         </div>
 
-        {/* OPERADORA */}
+        {/* OPERADOR */}
         <div className="flex items-center gap-1.5 px-2.5 py-1 bg-[#0E121B] border border-zinc-800 rounded-lg text-xs font-mono">
-          <span className="text-zinc-500 uppercase tracking-wider text-[10px]">Operadora:</span>
+          <span className="text-zinc-500 uppercase tracking-wider text-[10px]">Operador:</span>
           <select
             id="select-aux-operadora"
             value={selectedOperator}
@@ -140,7 +140,7 @@ export const AuxiliaryFilterBar: React.FC<AuxiliaryFilterBarProps> = ({
             className="bg-transparent text-zinc-100 font-medium focus:outline-none cursor-pointer pr-1"
           >
             <option value="" className="bg-[#0E121B] text-zinc-200">
-              Todas
+              Todos
             </option>
             {availableOperators.map((op) => (
               <option key={op} value={op} className="bg-[#0E121B] text-zinc-200">

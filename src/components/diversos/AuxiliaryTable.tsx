@@ -61,7 +61,7 @@ export const AuxiliaryTable: React.FC<AuxiliaryTableProps> = ({
           <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
           <input
             type="text"
-            placeholder="Pesquisar operação, modelo, operadora ou lote..."
+            placeholder="Pesquisar operação, modelo, operador ou lote..."
             value={searchTerm}
             onChange={(e) => onSearchChange(e.target.value)}
             className="w-full bg-[#0E121B] border border-zinc-800 rounded-lg pl-8 pr-3 py-1.5 text-xs font-mono text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-zinc-600 transition-colors"
@@ -102,7 +102,7 @@ export const AuxiliaryTable: React.FC<AuxiliaryTableProps> = ({
                 className="py-2.5 px-3 cursor-pointer hover:text-zinc-200"
               >
                 <div className="flex items-center gap-1.5">
-                  <span>Operadora</span>
+                  <span>Operador</span>
                   <SortIndicator
                     active={sortField === 'operadora_nome'}
                     direction={sortDirection}

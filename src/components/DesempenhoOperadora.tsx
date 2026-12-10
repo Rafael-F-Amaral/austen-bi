@@ -58,7 +58,7 @@ export default function DesempenhoOperadora() {
   const { data: rawData, loading, error } = useProductionRecords<ProductionCadenciaRecord>({
     fetcher: fetchOperatorPerformanceRecords,
     onDataLoaded: handleDataLoaded,
-    errorMessage: 'Erro ao carregar dados de desempenho da operadora.',
+    errorMessage: 'Erro ao carregar dados de desempenho do operador.',
   });
 
   // Mapeamento cronológico dos lotes do sistema (1 a 49 - sempre interpolado)
