@@ -1,11 +1,6 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import type { User, Theme } from './types';
+import type { User } from './types';
 import { STORAGE_KEYS } from './constants/navigation';
 import { setLocalSessionUser } from './lib/authStorage';
 import { resolveInitialSession, signOutSession } from './services/authService';
@@ -13,13 +8,20 @@ import LoginForm from './components/LoginForm';
 import Dashboard from './components/layout/Dashboard';
 
 export default function App() {
-  // Theme state defaulting to dark mode as requested
-  const [theme, setTheme] = useState<Theme>('dark');
   const [user, setUser] = useState<User | null>(null);
   const [checkingSession, setCheckingSession] = useState(true);
 
   useEffect(() => {
     let active = true;
+
+    document.documentElement.setAttribute('data-austen-module', 'analise');
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.classList.remove('dark');
+    try {
+      localStorage.setItem(STORAGE_KEYS.THEME, 'light');
+    } catch {
+      // ignore storage errors
+    }
 
     const initSession = async () => {
       try {
@@ -36,10 +38,6 @@ export default function App() {
 
     void initSession();
 
-    // Always force dark mode as requested
-    setTheme('dark');
-    localStorage.setItem(STORAGE_KEYS.THEME, 'dark');
-
     return () => {
       active = false;
     };
@@ -55,26 +53,19 @@ export default function App() {
     setUser(null);
   }, []);
 
-  const isDark = theme === 'dark';
-
   if (checkingSession) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="w-10 h-10 border-4 border-[#6366F1]/30 border-t-[#6366F1] rounded-full animate-spin" />
+      <div className="min-h-dvh bg-[var(--austen-canvas)] flex items-center justify-center">
+        <div className="w-10 h-10 border-4 border-[var(--austen-accent-soft)] border-t-[var(--austen-accent)] rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div id="app-root-container" className={isDark ? 'dark' : ''}>
+    <div id="app-root-container" className="dark">
       <div
         id="app-theme-wrapper"
-        className={`min-h-screen flex flex-col font-sans transition-colors duration-500 overflow-x-hidden relative
-          ${
-            isDark
-              ? 'bg-[#000000] text-white selection:bg-[#6366F1]/30'
-              : 'bg-[#e2e5e9] text-black selection:bg-[#6366F1]/20'
-          }`}
+        className="min-h-dvh flex flex-col font-sans bg-[var(--austen-canvas)] text-[var(--austen-ink)] overflow-x-hidden relative"
       >
         <AnimatePresence mode="wait">
           {!user ? (
@@ -83,18 +74,10 @@ export default function App() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.35 }}
-              className="min-h-screen flex flex-col w-full relative overflow-y-auto"
+              transition={{ duration: 0.25 }}
+              className="min-h-dvh flex flex-col w-full"
             >
-              {/* Core Main Area - Centered Layout */}
-              <main
-                id="app-main-content"
-                className="flex-1 w-full flex items-center justify-center py-3 md:py-4 relative z-10"
-              >
-                <div className="w-full flex justify-center">
-                  <LoginForm theme={theme} onLoginSuccess={handleLoginSuccess} />
-                </div>
-              </main>
+              <LoginForm onLoginSuccess={handleLoginSuccess} />
             </motion.div>
           ) : (
             <motion.div
@@ -102,27 +85,10 @@ export default function App() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.35 }}
-              className="min-h-screen flex flex-col w-full relative"
+              transition={{ duration: 0.25 }}
+              className="min-h-dvh flex flex-col w-full"
             >
-              <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-                {/* Dashboard-specific Grid layout for rich technical diversity */}
-                <div
-                  id="dashboard-grid"
-                  className={`absolute inset-0 transition-opacity duration-500
-                    ${
-                      isDark
-                        ? 'opacity-[0.035] bg-[linear-gradient(to_right,#6366F1_1px,transparent_1px),linear-gradient(to_bottom,#6366F1_1px,transparent_1px)] bg-[size:5rem_5rem]'
-                        : 'opacity-[0.09] bg-[linear-gradient(to_right,#6366F1_1px,transparent_1px),linear-gradient(to_bottom,#6366F1_1px,transparent_1px)] bg-[size:4.5rem_4.5rem]'
-                    }`}
-                />
-              </div>
-
-              <Dashboard
-                user={user}
-                theme={theme}
-                onLogout={handleLogout}
-              />
+              <Dashboard user={user} onLogout={handleLogout} />
             </motion.div>
           )}
         </AnimatePresence>

@@ -1,3 +1,4 @@
+# Austen BI — Workspace Exclusions
 node_modules/
 build/
 dist/

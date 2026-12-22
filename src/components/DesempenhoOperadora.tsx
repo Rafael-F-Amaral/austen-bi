@@ -1,5 +1,5 @@
 import { useMemo, useCallback } from 'react';
-import GearsLoader from './GearsLoader';
+import IndicadorCarregamento from './IndicadorCarregamento';
 import { usePersistedState } from '../hooks/usePersistedState';
 import { useProductionRecords } from '../hooks/useProductionRecords';
 import { fetchOperatorPerformanceRecords } from '../services/productionService';
@@ -123,49 +123,55 @@ export default function DesempenhoOperadora() {
 
   if (loading && rawData.length === 0) {
     return (
-      <div className="p-8 flex items-center justify-center bg-zinc-950 border border-white/10 rounded-xl min-h-[400px]">
-        <GearsLoader />
+      <div className="p-8 flex items-center justify-center bg-[#EAE7DF] border border-[#D6D1C6] rounded-xl min-h-[400px]">
+        <IndicadorCarregamento />
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-5">
       {error && (
-        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/40 text-xs font-mono text-red-300">
+        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/40 text-xs font-mono text-[#B83232]">
           {error}
         </div>
       )}
 
-      <OperatorFilterBar
-        listSemanas={listSemanas}
-        selectedWeek={selectedWeek}
-        onWeekChange={setSelectedWeek}
-        dateRangeForWeek={dateRangeForWeek}
-        availableDatesInWeek={availableDatesInWeek}
-        selectedDate={selectedDate}
-        onDateChange={setSelectedDate}
-        allOperators={allOperators}
-        selectedOperator={selectedOperator}
-        onOperatorChange={setSelectedOperator}
-        availableProcessesForOperator={availableProcessesForOperator}
-        selectedProcess={selectedProcess}
-        onProcessChange={setSelectedProcess}
-      />
+      {/* Layout Editorial Assimétrico (Dossiê + Filtros à esquerda | Gráficos + Tabela à direita) */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <aside className="xl:col-span-4 2xl:col-span-3 flex flex-col gap-5 xl:sticky xl:top-16">
+          <OperatorKpiGrid metrics={operatorMetrics} />
+          <OperatorFilterBar
+            listSemanas={listSemanas}
+            selectedWeek={selectedWeek}
+            onWeekChange={setSelectedWeek}
+            dateRangeForWeek={dateRangeForWeek}
+            availableDatesInWeek={availableDatesInWeek}
+            selectedDate={selectedDate}
+            onDateChange={setSelectedDate}
+            allOperators={allOperators}
+            selectedOperator={selectedOperator}
+            onOperatorChange={setSelectedOperator}
+            availableProcessesForOperator={availableProcessesForOperator}
+            selectedProcess={selectedProcess}
+            onProcessChange={setSelectedProcess}
+          />
+        </aside>
 
-      <OperatorKpiGrid metrics={operatorMetrics} />
+        <div className="xl:col-span-8 2xl:col-span-9 flex flex-col gap-6 min-w-0">
+          <OperatorCharts
+            selectedOperator={selectedOperator}
+            selectedProcess={selectedProcess}
+            chartDataEvolution={chartDataEvolution}
+          />
 
-      <OperatorCharts
-        selectedOperator={selectedOperator}
-        selectedProcess={selectedProcess}
-        chartDataEvolution={chartDataEvolution}
-      />
-
-      <OperatorRecordsTable
-        selectedOperator={selectedOperator}
-        records={operatorFilteredRecords}
-        loteChronologicalMap={loteChronologicalMap}
-      />
+          <OperatorRecordsTable
+            selectedOperator={selectedOperator}
+            records={operatorFilteredRecords}
+            loteChronologicalMap={loteChronologicalMap}
+          />
+        </div>
+      </div>
     </div>
   );
 }

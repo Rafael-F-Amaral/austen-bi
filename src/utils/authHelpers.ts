@@ -7,7 +7,7 @@ const SSO_MESSAGE_TYPES = new Set([
   'SET_SESSION',
 ]);
 
-const DEFAULT_ALLOWED_SSO_ORIGINS = ['http://localhost:3006'];
+const DEFAULT_ALLOWED_SSO_ORIGINS = ['http://localhost:3000', 'http://127.0.0.1:3000', 'http://localhost:3006'];
 
 function parseConfiguredOrigins(raw: string): string[] {
   const valid = new Set<string>();

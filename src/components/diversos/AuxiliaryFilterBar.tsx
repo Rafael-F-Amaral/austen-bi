@@ -26,6 +26,9 @@ interface AuxiliaryFilterBarProps {
   onClearFilters: () => void;
 }
 
+/**
+ * Painel vertical de filtros de operações auxiliares (Editorial Stone + Deep Petrol).
+ */
 export const AuxiliaryFilterBar: React.FC<AuxiliaryFilterBarProps> = ({
   availableWeeks,
   selectedWeek,
@@ -46,122 +49,115 @@ export const AuxiliaryFilterBar: React.FC<AuxiliaryFilterBarProps> = ({
   return (
     <div
       id="auxiliary-filter-bar"
-      className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-[#090C13] border border-zinc-800/80 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
+      className="bg-[#F7F5F0] border border-[#D6D1C6] rounded-xl overflow-hidden shadow-xs"
     >
-      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-        {/* ANO */}
-        <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0E121B] border border-zinc-800 rounded-lg text-xs font-mono">
-          <span className="text-zinc-500 uppercase tracking-wider text-[10px]">Ano:</span>
-          <span className="text-zinc-200 font-bold">{PRODUCTION_YEAR}</span>
-        </div>
-
-        {/* SEMANA */}
-        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-[#0E121B] border border-zinc-800 rounded-lg text-xs font-mono">
-          <span className="text-zinc-500 uppercase tracking-wider text-[10px]">Semana:</span>
-          <select
-            id="select-aux-semana"
-            value={selectedWeek}
-            onChange={(e) => {
-              onWeekChange(e.target.value);
-              onDateChange('');
-            }}
-            className="bg-transparent text-zinc-100 font-bold focus:outline-none cursor-pointer pr-1"
-          >
-            {availableWeeks.map((w) => (
-              <option key={w} value={w.toString()} className="bg-[#0E121B] text-zinc-200">
-                Semana {w}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* PERÍODO FORMATADO COM NOME DO MÊS (EM BRANCO) */}
-        {dateRangeForWeek && (
-          <div
+      <div className="px-4 py-3 bg-[#16202A] text-white flex items-center justify-between gap-2">
+        <span className="text-xs font-medium text-slate-200">
+          Parâmetros · {PRODUCTION_YEAR}
+        </span>
+        {dateRangeForWeek ? (
+          <span
             id="aux-period-badge"
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0E121B] border border-zinc-800 rounded-lg text-xs font-mono"
+            className="text-[11px] font-mono text-amber-300 tabular-nums truncate"
           >
-            <span className="text-[10px] uppercase font-bold tracking-wider text-zinc-400">
-              Período:
-            </span>
-            <span className="font-bold tracking-wide text-white">
-              {dateRangeForWeek.minFormatted} a {dateRangeForWeek.maxFormatted}
-            </span>
-          </div>
-        )}
+            {dateRangeForWeek.minFormatted} – {dateRangeForWeek.maxFormatted}
+          </span>
+        ) : null}
+      </div>
 
-        {/* DATA (COM NOME DO MÊS) */}
-        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-[#0E121B] border border-zinc-800 rounded-lg text-xs font-mono">
-          <span className="text-zinc-500 uppercase tracking-wider text-[10px]">Data:</span>
-          <select
-            id="select-aux-data"
-            value={selectedDate}
-            onChange={(e) => onDateChange(e.target.value)}
-            className="bg-transparent text-zinc-100 font-medium focus:outline-none cursor-pointer pr-1"
-          >
-            <option value="" className="bg-[#0E121B] text-zinc-200">
-              Todos
-            </option>
-            {availableDatesForWeek.map((d) => (
-              <option key={d} value={d} className="bg-[#0E121B] text-zinc-200">
-                {formatDateWithMonthName(d)}
-              </option>
-            ))}
-          </select>
+      <div className="p-4 flex flex-col gap-3 text-xs">
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="select-aux-semana" className="text-xs font-medium text-[#4A5560]">
+              Semana
+            </label>
+            <select
+              id="select-aux-semana"
+              value={selectedWeek}
+              onChange={(e) => {
+                onWeekChange(e.target.value);
+                onDateChange('');
+              }}
+              className="austen-input h-9 px-2.5 text-xs font-medium text-[#182026] w-full cursor-pointer"
+            >
+              {availableWeeks.map((w) => (
+                <option key={w} value={w.toString()}>
+                  Semana {w}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label htmlFor="select-aux-data" className="text-xs font-medium text-[#4A5560]">
+              Data
+            </label>
+            <select
+              id="select-aux-data"
+              value={selectedDate}
+              onChange={(e) => onDateChange(e.target.value)}
+              className="austen-input h-9 px-2.5 text-xs font-medium text-[#182026] w-full cursor-pointer"
+            >
+              <option value="">Todos</option>
+              {availableDatesForWeek.map((d) => (
+                <option key={d} value={d}>
+                  {formatDateWithMonthName(d)}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        {/* MODELO (RENOMEADO DE FAMÍLIA) */}
-        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-[#0E121B] border border-zinc-800 rounded-lg text-xs font-mono">
-          <span className="text-zinc-500 uppercase tracking-wider text-[10px]">Modelo:</span>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="select-aux-modelo" className="text-xs font-medium text-[#4A5560]">
+            Modelo
+          </label>
           <select
             id="select-aux-modelo"
             value={selectedModel}
             onChange={(e) => onModelChange(e.target.value)}
-            className="bg-transparent text-zinc-100 font-medium focus:outline-none cursor-pointer pr-1 max-w-[180px] truncate"
+            className="austen-input h-9 px-3 text-xs font-medium text-[#182026] w-full cursor-pointer"
           >
-            <option value="" className="bg-[#0E121B] text-zinc-200">
-              Todos
-            </option>
+            <option value="">Todos os modelos</option>
             {availableModels.map((m) => (
-              <option key={m} value={m} className="bg-[#0E121B] text-zinc-200">
+              <option key={m} value={m}>
                 {m}
               </option>
             ))}
           </select>
         </div>
 
-        {/* OPERADOR */}
-        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-[#0E121B] border border-zinc-800 rounded-lg text-xs font-mono">
-          <span className="text-zinc-500 uppercase tracking-wider text-[10px]">Operador:</span>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="select-aux-operadora" className="text-xs font-medium text-[#4A5560]">
+            Operador
+          </label>
           <select
             id="select-aux-operadora"
             value={selectedOperator}
             onChange={(e) => onOperatorChange(e.target.value)}
-            className="bg-transparent text-zinc-100 font-medium focus:outline-none cursor-pointer pr-1"
+            className="austen-input h-9 px-3 text-xs font-medium text-[#182026] w-full cursor-pointer"
           >
-            <option value="" className="bg-[#0E121B] text-zinc-200">
-              Todos
-            </option>
+            <option value="">Todos os operadores</option>
             {availableOperators.map((op) => (
-              <option key={op} value={op} className="bg-[#0E121B] text-zinc-200">
+              <option key={op} value={op}>
                 {op}
               </option>
             ))}
           </select>
         </div>
-      </div>
 
-      {/* BOTÃO LIMPAR FILTROS */}
-      {hasActiveFilters && (
-        <button
-          onClick={onClearFilters}
-          className="flex items-center gap-1 px-2.5 py-1 bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 rounded-lg text-xs font-mono transition-colors cursor-pointer select-none"
-          title="Limpar todos os filtros"
-        >
-          <X className="w-3.5 h-3.5 text-[#818CF8]" />
-          <span className="text-[11px] uppercase tracking-wide">Limpar Filtros</span>
-        </button>
-      )}
+        {hasActiveFilters ? (
+          <button
+            type="button"
+            onClick={onClearFilters}
+            className="mt-1 h-9 px-3 flex items-center justify-center gap-1.5 rounded-lg bg-[#EAE7DF] hover:bg-[#E1DDD3] border border-[#D6D1C6] text-xs font-medium text-[#182026] transition-colors cursor-pointer"
+            title="Limpar filtros ativos"
+          >
+            <X className="w-3.5 h-3.5 text-[#B4690E]" />
+            <span>Limpar filtros ativos</span>
+          </button>
+        ) : null}
+      </div>
     </div>
   );
 };

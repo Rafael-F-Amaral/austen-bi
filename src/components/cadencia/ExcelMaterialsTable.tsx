@@ -61,9 +61,9 @@ export default function ExcelMaterialsTable({
   };
 
   return (
-    <div className="w-full bg-[#0A0D14] border border-zinc-800 rounded-xl overflow-hidden shadow-2xl flex flex-col mt-4">
+    <div className="w-full bg-[#F7F5F0] border border-[#D6D1C6] rounded-xl overflow-hidden shadow-sm flex flex-col mt-4">
       {/* BARRA SUPERIOR DE PESQUISA */}
-      <div className="p-3 border-b border-zinc-800/80 bg-[#0E121B] flex items-center justify-between gap-4">
+      <div className="p-3 border-b border-[#D6D1C6] bg-[#F7F5F0] flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 max-w-md w-full">
           <div className="relative w-full">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
@@ -72,7 +72,7 @@ export default function ExcelMaterialsTable({
               placeholder="Pesquisar material, lote ou modelo..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-[#07090E] border border-zinc-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-zinc-700 transition-colors font-mono"
+              className="w-full bg-[#F7F5F0] border border-[#D6D1C6] rounded-lg pl-9 pr-3 py-1.5 text-xs text-[#1E293B] placeholder-zinc-600 focus:outline-none focus:border-[#D6D1C6] transition-colors font-mono"
             />
           </div>
         </div>
@@ -84,12 +84,12 @@ export default function ExcelMaterialsTable({
       {/* PLANILHA DE DADOS */}
       <div className="overflow-x-auto max-h-[460px] overflow-y-auto custom-scrollbar relative">
         <table className="w-full text-left border-collapse font-sans">
-          <thead className="sticky top-0 z-20 bg-[#0E131E] border-b-2 border-zinc-700 text-zinc-400 select-none shadow-sm">
+          <thead className="sticky top-0 z-20 bg-[#F7F5F0] border-b-2 border-[#D6D1C6] text-[#64748B] select-none shadow-sm">
             <tr>
               {/* MATERIAL */}
               <th
                 onClick={() => handleSort('material')}
-                className="px-4 py-2.5 text-[11px] uppercase tracking-wider font-bold text-zinc-300 hover:text-white cursor-pointer border-r border-zinc-800"
+                className="px-4 py-2.5 text-[11px] uppercase tracking-wider font-bold text-[#334155] hover:text-[#182026] cursor-pointer border-r border-[#D6D1C6]"
               >
                 <div className="flex items-center justify-between gap-1">
                   <span>Material</span>
@@ -108,7 +108,7 @@ export default function ExcelMaterialsTable({
               {/* MODELO (RENOMEADO DE LINHA) */}
               <th
                 onClick={() => handleSort('modelo')}
-                className="px-4 py-2.5 text-[11px] uppercase tracking-wider font-bold text-zinc-300 hover:text-white cursor-pointer border-r border-zinc-800 w-36"
+                className="px-4 py-2.5 text-[11px] uppercase tracking-wider font-bold text-[#334155] hover:text-[#182026] cursor-pointer border-r border-[#D6D1C6] w-36"
               >
                 <div className="flex items-center justify-between gap-1">
                   <span>Modelo</span>
@@ -127,7 +127,7 @@ export default function ExcelMaterialsTable({
               {/* LOTE (SEM A PALAVRA LOTE, CRONOLÓGICO 1 A 49, 1 POR LINHA) */}
               <th
                 onClick={() => handleSort('lote')}
-                className="px-3 py-2.5 text-[11px] uppercase tracking-wider font-bold text-zinc-300 hover:text-white cursor-pointer border-r border-zinc-800 w-24 text-center"
+                className="px-3 py-2.5 text-[11px] uppercase tracking-wider font-bold text-[#334155] hover:text-[#182026] cursor-pointer border-r border-[#D6D1C6] w-24 text-center"
               >
                 <div className="flex items-center justify-center gap-1">
                   <span>Lote</span>
@@ -146,7 +146,7 @@ export default function ExcelMaterialsTable({
               {/* MÉDIA / HORA */}
               <th
                 onClick={() => handleSort('mediaHora')}
-                className="px-3 py-2.5 text-[11px] uppercase tracking-wider font-bold text-zinc-300 hover:text-white cursor-pointer border-r border-zinc-800 w-32 text-right"
+                className="px-3 py-2.5 text-[11px] uppercase tracking-wider font-bold text-[#334155] hover:text-[#182026] cursor-pointer border-r border-[#D6D1C6] w-32 text-right"
               >
                 <div className="flex items-center justify-end gap-1">
                   <span>Média / Hora</span>
@@ -165,7 +165,7 @@ export default function ExcelMaterialsTable({
               {/* MÉDIA / DIA */}
               <th
                 onClick={() => handleSort('mediaDia')}
-                className="px-3 py-2.5 text-[11px] uppercase tracking-wider font-bold text-zinc-300 hover:text-white cursor-pointer border-r border-zinc-800 w-32 text-right"
+                className="px-3 py-2.5 text-[11px] uppercase tracking-wider font-bold text-[#334155] hover:text-[#182026] cursor-pointer border-r border-[#D6D1C6] w-32 text-right"
               >
                 <div className="flex items-center justify-end gap-1">
                   <span>Média / Dia</span>
@@ -184,7 +184,7 @@ export default function ExcelMaterialsTable({
               {/* MÉDIA / SEMANA */}
               <th
                 onClick={() => handleSort('mediaSemana')}
-                className="px-3 py-2.5 text-[11px] uppercase tracking-wider font-bold text-zinc-300 hover:text-white cursor-pointer border-r border-zinc-800 w-36 text-right"
+                className="px-3 py-2.5 text-[11px] uppercase tracking-wider font-bold text-[#334155] hover:text-[#182026] cursor-pointer border-r border-[#D6D1C6] w-36 text-right"
               >
                 <div className="flex items-center justify-end gap-1">
                   <span>Média / Semana</span>
@@ -203,7 +203,7 @@ export default function ExcelMaterialsTable({
               {/* TOTAL PRODUZIDO */}
               <th
                 onClick={() => handleSort('totalProducao')}
-                className="px-4 py-2.5 text-[11px] uppercase tracking-wider font-bold text-zinc-200 hover:text-white cursor-pointer w-40 text-right bg-zinc-900/40"
+                className="px-4 py-2.5 text-[11px] uppercase tracking-wider font-bold text-[#1E293B] hover:text-[#182026] cursor-pointer w-40 text-right bg-[#F7F5F0]"
               >
                 <div className="flex items-center justify-end gap-1">
                   <span>Total Produzido</span>
@@ -237,14 +237,14 @@ export default function ExcelMaterialsTable({
                     key={`${row.material}_${row.loteNumber}_${row.index}`}
                     className={`transition-colors duration-150 select-none ${
                       isEven
-                        ? 'bg-[#090C13] hover:bg-zinc-800/40 text-zinc-300'
-                        : 'bg-[#0B0F18] hover:bg-zinc-800/40 text-zinc-300'
+                        ? 'bg-[#F7F5F0] hover:bg-[#E5E1D8] text-[#334155]'
+                        : 'bg-[#F7F5F0] hover:bg-[#E5E1D8] text-[#334155]'
                     }`}
                   >
                     {/* Material */}
-                    <td className="px-4 py-2 border-r border-zinc-800/80">
+                    <td className="px-4 py-2 border-r border-[#D6D1C6]">
                       <div
-                        className="text-[11px] leading-snug font-medium text-zinc-100 whitespace-normal break-words max-w-[420px]"
+                        className="text-[11px] leading-snug font-medium text-[#182026] whitespace-normal break-words max-w-[420px]"
                         title={row.material}
                       >
                         {row.material}
@@ -252,36 +252,36 @@ export default function ExcelMaterialsTable({
                     </td>
 
                     {/* Modelo (texto puro sem badge) */}
-                    <td className="px-4 py-2.5 border-r border-zinc-800/80">
-                      <span className="text-zinc-300 text-xs font-normal">{row.modelo}</span>
+                    <td className="px-4 py-2.5 border-r border-[#D6D1C6]">
+                      <span className="text-[#334155] text-xs font-normal">{row.modelo}</span>
                     </td>
 
                     {/* Lote único (número puro 1 a 49) */}
-                    <td className="px-3 py-2.5 border-r border-zinc-800/80 text-center text-zinc-300 font-mono text-xs font-semibold">
+                    <td className="px-3 py-2.5 border-r border-[#D6D1C6] text-center text-[#334155] font-mono text-xs font-semibold">
                       {row.loteNumber}
                     </td>
 
                     {/* Média / Hora */}
-                    <td className="px-3 py-2.5 border-r border-zinc-800/80 text-right text-zinc-300 font-mono">
+                    <td className="px-3 py-2.5 border-r border-[#D6D1C6] text-right text-[#334155] font-mono">
                       {row.mediaHora.toLocaleString('pt-BR')}
                       <span className="text-[10px] text-zinc-500 ml-1">/h</span>
                     </td>
 
                     {/* Média / Dia */}
-                    <td className="px-3 py-2.5 border-r border-zinc-800/80 text-right text-zinc-300 font-mono">
+                    <td className="px-3 py-2.5 border-r border-[#D6D1C6] text-right text-[#334155] font-mono">
                       {row.mediaDia.toLocaleString('pt-BR')}
                       <span className="text-[10px] text-zinc-500 ml-1">/dia</span>
                     </td>
 
                     {/* Média / Semana */}
-                    <td className="px-3 py-2.5 border-r border-zinc-800/80 text-right text-zinc-300 font-mono">
+                    <td className="px-3 py-2.5 border-r border-[#D6D1C6] text-right text-[#334155] font-mono">
                       {row.mediaSemana.toLocaleString('pt-BR')}
                       <span className="text-[10px] text-zinc-500 ml-1">/sem</span>
                     </td>
 
                     {/* Total Produzido */}
-                    <td className="px-4 py-2.5 text-right font-bold text-white text-xs bg-zinc-900/30 font-mono">
-                      <span className="text-zinc-100">
+                    <td className="px-4 py-2.5 text-right font-bold text-[#182026] text-xs bg-[#F7F5F0] font-mono">
+                      <span className="text-[#182026]">
                         {row.totalProducao.toLocaleString('pt-BR')}
                       </span>
                       <span className="text-[10px] text-zinc-500 font-normal ml-1">pçs</span>

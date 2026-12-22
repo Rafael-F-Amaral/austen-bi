@@ -27,14 +27,14 @@ export const OperatorCharts: React.FC<OperatorChartsProps> = ({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* GRÁFICO 1: EVOLUÇÃO DO RITMO (PPH) */}
-      <div className="bg-[#090C13]/95 border border-zinc-800/90 rounded-xl p-6 pb-8 relative pt-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all duration-200 hover:border-zinc-700 flex flex-col">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-zinc-800/80">
+      <div className="bg-[#F7F5F0] border border-[#D6D1C6] rounded-xl p-6 pb-8 relative pt-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all duration-200 hover:border-[#D6D1C6] flex flex-col">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#D6D1C6]">
           <div className="flex flex-col gap-0.5 max-w-[380px]">
-            <h3 className="font-sans font-bold text-sm text-white tracking-tight">
+            <h3 className="font-sans font-bold text-sm text-[#182026] tracking-tight">
               Evolução do Ritmo (PPH)
             </h3>
             <span
-              className="font-sans text-xs text-zinc-400 font-medium truncate"
+              className="font-sans text-xs text-[#64748B] font-medium truncate"
               title={selectedOperator}
             >
               {selectedOperator} {selectedProcess ? `• ${selectedProcess}` : ''}
@@ -101,13 +101,13 @@ export const OperatorCharts: React.FC<OperatorChartsProps> = ({
       </div>
 
       {/* GRÁFICO 2: VOLUME PRODUZIDO (PEÇAS BOAS) */}
-      <div className="bg-[#090C13]/95 border border-zinc-800/90 rounded-xl p-6 pb-8 relative pt-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all duration-200 hover:border-zinc-700 flex flex-col">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-zinc-800/80">
+      <div className="bg-[#F7F5F0] border border-[#D6D1C6] rounded-xl p-6 pb-8 relative pt-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all duration-200 hover:border-[#D6D1C6] flex flex-col">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#D6D1C6]">
           <div className="flex flex-col gap-0.5 max-w-[380px]">
-            <h3 className="font-sans font-bold text-sm text-white tracking-tight">
+            <h3 className="font-sans font-bold text-sm text-[#182026] tracking-tight">
               Volume de Produção Diário
             </h3>
-            <span className="font-sans text-xs text-zinc-400 font-medium truncate">
+            <span className="font-sans text-xs text-[#64748B] font-medium truncate">
               Peças Físicas Conformes por Dia
             </span>
           </div>

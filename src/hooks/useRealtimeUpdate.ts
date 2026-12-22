@@ -1,3 +1,4 @@
+// Austen BI — Realtime subscription hook
 import { useEffect, useRef } from 'react';
 import { realtimeSync } from '../lib/realtimeSync';
 

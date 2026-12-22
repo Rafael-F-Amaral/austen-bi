@@ -45,13 +45,13 @@ export const MaterialEvolutionCharts: React.FC<MaterialEvolutionChartsProps> = (
   return (
     <div className="space-y-6">
       {/* BARRA DE CONTROLE DOS GRÁFICOS: SELETOR DE MATERIAL */}
-      <div className="bg-[#090C13]/95 border border-zinc-800/90 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm backdrop-blur-md">
+      <div className="bg-[#F7F5F0] border border-[#D6D1C6] rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm backdrop-blur-md">
         <div className="flex items-center gap-3 w-full sm:w-auto">
-          <span className="text-zinc-400 font-medium text-xs whitespace-nowrap">Material:</span>
+          <span className="text-[#64748B] font-medium text-xs whitespace-nowrap">Material:</span>
           <select
             value={selectedMaterial}
             onChange={(e) => onMaterialChange(e.target.value)}
-            className="bg-zinc-900 border border-zinc-700/80 hover:border-[#6366F1]/80 text-zinc-100 rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#6366F1] cursor-pointer font-medium text-xs transition-colors flex-1 min-w-0 sm:min-w-[280px] max-w-[420px] truncate"
+            className="bg-[#F7F5F0] border border-[#D6D1C6] hover:border-[#6366F1]/80 text-[#182026] rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#6366F1] cursor-pointer font-medium text-xs transition-colors flex-1 min-w-0 sm:min-w-[280px] max-w-[420px] truncate"
           >
             {allMaterials.map((m) => (
               <option key={m} value={m}>
@@ -65,14 +65,14 @@ export const MaterialEvolutionCharts: React.FC<MaterialEvolutionChartsProps> = (
       {/* 2 GRÁFICOS DO MATERIAL SELECIONADO: SEMANAL + HORÁRIO (07:00 ÀS 17:00) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* GRÁFICO 1: EVOLUÇÃO SEMANAL DO MATERIAL */}
-        <div className="bg-[#090C13]/95 border border-zinc-800/90 rounded-xl p-6 pb-8 relative pt-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all duration-200 hover:border-zinc-700 flex flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-zinc-800/80">
+        <div className="bg-[#F7F5F0] border border-[#D6D1C6] rounded-xl p-6 pb-8 relative pt-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all duration-200 hover:border-[#D6D1C6] flex flex-col">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#D6D1C6]">
             <div className="flex flex-col gap-0.5 max-w-[380px]">
-              <h3 className="font-sans font-bold text-sm text-white tracking-tight">
+              <h3 className="font-sans font-bold text-sm text-[#182026] tracking-tight">
                 Evolução Semanal
               </h3>
               <span
-                className="font-sans text-xs text-zinc-400 font-medium truncate"
+                className="font-sans text-xs text-[#64748B] font-medium truncate"
                 title={selectedMaterial}
               >
                 {selectedMaterial}
@@ -144,14 +144,14 @@ export const MaterialEvolutionCharts: React.FC<MaterialEvolutionChartsProps> = (
         </div>
 
         {/* GRÁFICO 2: EVOLUÇÃO P/ HORA DO MATERIAL */}
-        <div className="bg-[#090C13]/95 border border-zinc-800/90 rounded-xl p-6 pb-8 relative pt-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all duration-200 hover:border-zinc-700 flex flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-zinc-800/80">
+        <div className="bg-[#F7F5F0] border border-[#D6D1C6] rounded-xl p-6 pb-8 relative pt-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all duration-200 hover:border-[#D6D1C6] flex flex-col">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#D6D1C6]">
             <div className="flex flex-col gap-0.5 max-w-[380px]">
-              <h3 className="font-sans font-bold text-sm text-white tracking-tight">
+              <h3 className="font-sans font-bold text-sm text-[#182026] tracking-tight">
                 Evolução p/ Hora
               </h3>
               <span
-                className="font-sans text-xs text-zinc-400 font-medium truncate"
+                className="font-sans text-xs text-[#64748B] font-medium truncate"
                 title={selectedMaterial}
               >
                 {selectedMaterial}
@@ -218,10 +218,10 @@ export const MaterialEvolutionCharts: React.FC<MaterialEvolutionChartsProps> = (
           </div>
 
           {/* LEGENDA HORIZONTAL INDUSTRIAL */}
-          <div className="flex flex-row justify-center items-center gap-6 mt-4 flex-wrap font-sans text-xs border-t border-zinc-800/80 pt-3">
+          <div className="flex flex-row justify-center items-center gap-6 mt-4 flex-wrap font-sans text-xs border-t border-[#D6D1C6] pt-3">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#6366F1]" />
-              <span className="text-zinc-300 font-medium">Produção por Hora</span>
+              <span className="text-[#334155] font-medium">Produção por Hora</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#c084fc]" />

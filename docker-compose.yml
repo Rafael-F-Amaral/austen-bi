@@ -9,5 +9,5 @@ services:
         VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY}
         VITE_ALLOWED_SSO_ORIGINS: ${VITE_ALLOWED_SSO_ORIGINS:-}
     ports:
-      - "3002:80"
+      - "3002:8080"
     restart: unless-stopped

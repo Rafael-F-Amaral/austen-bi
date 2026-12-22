@@ -13,8 +13,8 @@ export const RechartsTooltip: React.FC<RechartsTooltipProps> = ({ active, payloa
   }
 
   return (
-    <div className="bg-[#0B0D13]/98 border border-zinc-700/80 p-3 rounded-lg shadow-2xl font-sans text-xs z-[9999] pointer-events-none min-w-[170px] backdrop-blur-md">
-      <p className="text-white font-bold mb-2 pb-1.5 border-b border-zinc-800 text-xs tracking-wide">
+    <div className="bg-[#F7F5F0] border border-[#D6D1C6] p-3 rounded-lg shadow-sm font-sans text-xs z-[9999] pointer-events-none min-w-[170px] backdrop-blur-md">
+      <p className="text-[#182026] font-bold mb-2 pb-1.5 border-b border-[#D6D1C6] text-xs tracking-wide">
         {displayLabel}
       </p>
       {payload.map((entry, index) => (
@@ -22,7 +22,7 @@ export const RechartsTooltip: React.FC<RechartsTooltipProps> = ({ active, payloa
           <span style={{ color: entry.color || '#e4e4e7' }} className="font-medium text-[11px]">
             {entry.name}:
           </span>
-          <span className="font-bold text-white font-mono text-xs">
+          <span className="font-bold text-[#182026] font-mono text-xs">
             {typeof entry.value === 'number' ? entry.value.toLocaleString('pt-BR') : entry.value}
           </span>
         </div>

@@ -25,65 +25,65 @@ export interface SupabaseTableClient<T> {
 export type SupabaseQueryBuilder<T> = (query: SupabaseTableClient<T>) => SupabaseFilterChain<T>;
 
 export const TABLE_ALIASES: Record<string, string[]> = {
-  analise_cadencia_producao: [
-    'vw_cadencia_producao',
+  austen_bi_cadencia_producao: [
+    'austen_vw_cadencia_turno',
     'registros_producao',
     'registro_producao',
   ],
-  vw_cadencia_producao: [
-    'analise_cadencia_producao',
+  austen_vw_cadencia_turno: [
+    'austen_bi_cadencia_producao',
     'registros_producao',
     'registro_producao',
   ],
   analise_operadores_funcoes: ['operadores_funcoes', 'vw_operadores_funcoes'],
   operadores_funcoes: ['analise_operadores_funcoes', 'vw_operadores_funcoes'],
-  analise_grafico_semanal: ['vw_grafico_semanal'],
-  vw_grafico_semanal: ['analise_grafico_semanal'],
-  analise_grafico_diario: ['vw_grafico_diario'],
-  vw_grafico_diario: ['analise_grafico_diario'],
-  analise_mapa_lotes_semanas: ['vw_mapa_lotes_semanas'],
-  vw_mapa_lotes_semanas: ['analise_mapa_lotes_semanas'],
-  analise_media_t30_processo: ['vw_media_t30_processo'],
-  vw_media_t30_processo: ['analise_media_t30_processo'],
-  analise_media_t30_operadora_processo: ['vw_media_t30_operadora_processo'],
-  vw_media_t30_operadora_processo: ['analise_media_t30_operadora_processo'],
-  analise_ritmo_producao_operadora: ['vw_ritmo_producao_operadora'],
-  vw_ritmo_producao_operadora: ['analise_ritmo_producao_operadora'],
+  austen_bi_curva_semanal: ['vw_grafico_semanal'],
+  vw_grafico_semanal: ['austen_bi_curva_semanal'],
+  austen_bi_curva_diaria: ['vw_grafico_diario'],
+  vw_grafico_diario: ['austen_bi_curva_diaria'],
+  austen_bi_mapa_lotes_semanas: ['vw_mapa_lotes_semanas'],
+  vw_mapa_lotes_semanas: ['austen_bi_mapa_lotes_semanas'],
+  austen_bi_t30_processo: ['vw_media_t30_processo'],
+  vw_media_t30_processo: ['austen_bi_t30_processo'],
+  austen_bi_t30_operador_processo: ['vw_media_t30_operadora_processo'],
+  vw_media_t30_operadora_processo: ['austen_bi_t30_operador_processo'],
+  austen_bi_ritmo_operador: ['vw_ritmo_producao_operadora'],
+  vw_ritmo_producao_operadora: ['austen_bi_ritmo_operador'],
   analise_maquinas_operadoras_recentes: [
     'vw_maquinas_operadoras_recentes',
     'maquinas_operadoras_recentes',
-    'analise_cadencia_producao',
+    'austen_bi_cadencia_producao',
   ],
   vw_maquinas_operadoras_recentes: [
     'analise_maquinas_operadoras_recentes',
     'maquinas_operadoras_recentes',
-    'vw_cadencia_producao',
+    'austen_vw_cadencia_turno',
   ],
   registros_producao: [
     'registro_producao',
-    'analise_cadencia_producao',
-    'vw_cadencia_producao',
+    'austen_bi_cadencia_producao',
+    'austen_vw_cadencia_turno',
   ],
   registro_producao: [
     'registros_producao',
-    'analise_cadencia_producao',
-    'vw_cadencia_producao',
+    'austen_bi_cadencia_producao',
+    'austen_vw_cadencia_turno',
   ],
   diagnostico_cronoanalise: ['vw_diagnostico_cronoanalise'],
   vw_diagnostico_cronoanalise: ['diagnostico_cronoanalise'],
-  analise_operadoras_status: [
+  austen_bi_operadores_status: [
     'colaboradores',
     'operadoras_status',
     'vw_operadoras_status',
     'status_operadoras',
   ],
   operadoras_status: [
-    'analise_operadoras_status',
+    'austen_bi_operadores_status',
     'colaboradores',
     'vw_operadoras_status',
     'status_operadoras',
   ],
-  vw_semanas_disponiveis: ['vw_semanas_disponiveis'],
+  austen_vw_semanas_ativas: ['austen_vw_semanas_ativas'],
 };
 
 function getMockStoreRecords(): Record<string, unknown>[] {

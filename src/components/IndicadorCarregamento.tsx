@@ -1,4 +1,4 @@
-interface GearsLoaderProps {
+interface IndicadorCarregamentoProps {
   message?: string;
   subMessage?: string;
   compact?: boolean;
@@ -11,11 +11,11 @@ const GEAR_1_PATH =
 const GEAR_2_PATH =
   'M 146.55 88.64 L 141.38 91.09 L 136.07 93.26 L 134.08 90.42 L 137.92 86.16 L 141.97 82.13 L 139.23 74.65 L 133.54 74.19 L 127.85 73.41 L 127.55 69.95 L 133.00 68.19 L 138.53 66.72 L 139.90 58.88 L 135.19 55.63 L 130.66 52.12 L 132.12 48.96 L 137.73 50.16 L 143.25 51.66 L 148.36 45.55 L 145.91 40.38 L 143.74 35.07 L 146.58 33.08 L 150.84 36.92 L 154.87 40.97 L 162.35 38.23 L 162.81 32.54 L 163.59 26.85 L 167.05 26.55 L 168.81 32.00 L 170.28 37.53 L 178.12 38.90 L 181.37 34.19 L 184.88 29.66 L 188.04 31.12 L 186.84 36.73 L 185.34 42.25 L 191.45 47.36 L 196.62 44.91 L 201.93 42.74 L 203.92 45.58 L 200.08 49.84 L 196.03 53.87 L 198.77 61.35 L 204.46 61.81 L 210.15 62.59 L 210.45 66.05 L 205.00 67.81 L 199.47 69.28 L 198.10 77.12 L 202.81 80.37 L 207.34 83.88 L 205.88 87.04 L 200.27 85.84 L 194.75 84.34 L 189.64 90.45 L 192.09 95.62 L 194.26 100.93 L 191.42 102.92 L 187.16 99.08 L 183.13 95.03 L 175.65 97.77 L 175.19 103.46 L 174.41 109.15 L 170.95 109.45 L 169.19 104.00 L 167.72 98.47 L 159.88 97.10 L 156.63 101.81 L 153.12 106.34 L 149.96 104.88 L 151.16 99.27 L 152.66 93.75 Z';
 
-export default function GearsLoader({
+export default function IndicadorCarregamento({
   message = 'Sincronizando',
   subMessage = 'Conectando ao banco de dados',
   compact = false,
-}: GearsLoaderProps) {
+}: IndicadorCarregamentoProps) {
   return (
     <div
       className={`flex flex-col items-center justify-center select-none ${compact ? 'gap-2 py-3' : 'gap-4 py-8'}`}
@@ -123,14 +123,14 @@ export default function GearsLoader({
 
       {/* Mensagem e Status de Telemetria */}
       <div className="flex flex-col items-center gap-1 z-10">
-        <h3 className="text-sm font-bold font-sans text-zinc-100 tracking-tight flex items-center justify-center gap-0.5">
+        <h3 className="text-sm font-bold font-sans text-[#182026] tracking-tight flex items-center justify-center gap-0.5">
           {message}
           <span className="dot-1 text-[#818CF8]">.</span>
           <span className="dot-2 text-[#818CF8]">.</span>
           <span className="dot-3 text-[#818CF8]">.</span>
         </h3>
 
-        <p className="text-[11px] text-zinc-400 font-sans tracking-wide flex items-center gap-1.5">
+        <p className="text-[11px] text-[#64748B] font-sans tracking-wide flex items-center gap-1.5">
           {subMessage}
         </p>
       </div>

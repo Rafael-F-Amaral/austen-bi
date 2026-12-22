@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
-import GearsLoader from './GearsLoader';
+import IndicadorCarregamento from './IndicadorCarregamento';
 import { AUXILIARY_PAGE_SIZE } from '../constants/production';
 import { usePersistedState } from '../hooks/usePersistedState';
 import { useProductionRecords } from '../hooks/useProductionRecords';
@@ -138,56 +138,67 @@ export default function ProducaoDiversos() {
   }, [setSelectedDate, setSelectedOperator, setSelectedModel]);
 
   if (loading && rawData.length === 0) {
-    return <GearsLoader message="Sincronizando operações auxiliares..." />;
+    return (
+      <div className="p-8 flex items-center justify-center bg-[#EAE7DF] border border-[#D6D1C6] rounded-xl min-h-[400px]">
+        <IndicadorCarregamento message="Sincronizando operações auxiliares..." />
+      </div>
+    );
   }
 
   return (
-    <div className="flex flex-col gap-6 w-full pb-2 flex-1">
+    <div className="flex flex-col gap-5 w-full pb-2 flex-1">
       {error && (
-        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/40 text-xs font-mono text-red-300">
+        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/40 text-xs font-mono text-[#B83232]">
           {error}
         </div>
       )}
 
-      <AuxiliaryFilterBar
-        availableWeeks={availableWeeks}
-        selectedWeek={selectedWeek}
-        onWeekChange={setSelectedWeek}
-        dateRangeForWeek={dateRangeForWeek}
-        availableDatesForWeek={availableDatesForWeek}
-        selectedDate={selectedDate}
-        onDateChange={setSelectedDate}
-        availableModels={availableModels}
-        selectedModel={selectedModel}
-        onModelChange={setSelectedModel}
-        availableOperators={availableOperators}
-        selectedOperator={selectedOperator}
-        onOperatorChange={setSelectedOperator}
-        hasActiveFilters={hasActiveFilters}
-        onClearFilters={clearFilters}
-      />
+      {/* Layout Editorial Assimétrico (Dossiê + Parâmetros à esquerda | Gráficos + Tabela à direita) */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <aside className="xl:col-span-4 2xl:col-span-3 flex flex-col gap-5 xl:sticky xl:top-16">
+          <AuxiliaryKpiGrid metrics={metrics} />
 
-      <AuxiliaryKpiGrid metrics={metrics} />
+          <AuxiliaryFilterBar
+            availableWeeks={availableWeeks}
+            selectedWeek={selectedWeek}
+            onWeekChange={setSelectedWeek}
+            dateRangeForWeek={dateRangeForWeek}
+            availableDatesForWeek={availableDatesForWeek}
+            selectedDate={selectedDate}
+            onDateChange={setSelectedDate}
+            availableModels={availableModels}
+            selectedModel={selectedModel}
+            onModelChange={setSelectedModel}
+            availableOperators={availableOperators}
+            selectedOperator={selectedOperator}
+            onOperatorChange={setSelectedOperator}
+            hasActiveFilters={hasActiveFilters}
+            onClearFilters={clearFilters}
+          />
+        </aside>
 
-      <AuxiliaryCharts
-        dailyChartData={dailyChartData}
-        dailyAvgValue={dailyAvgValue}
-        modelChartData={modelChartData}
-      />
+        <div className="xl:col-span-8 2xl:col-span-9 flex flex-col gap-6 min-w-0">
+          <AuxiliaryCharts
+            dailyChartData={dailyChartData}
+            dailyAvgValue={dailyAvgValue}
+            modelChartData={modelChartData}
+          />
 
-      <AuxiliaryTable
-        searchTerm={searchTerm}
-        onSearchChange={setSearchTerm}
-        sortField={sortField}
-        sortDirection={sortDirection}
-        onSort={handleSort}
-        paginatedRows={paginatedRows}
-        totalItems={tableData.length}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        pageSize={AUXILIARY_PAGE_SIZE}
-        onPageChange={setCurrentPage}
-      />
+          <AuxiliaryTable
+            searchTerm={searchTerm}
+            onSearchChange={setSearchTerm}
+            sortField={sortField}
+            sortDirection={sortDirection}
+            onSort={handleSort}
+            paginatedRows={paginatedRows}
+            totalItems={tableData.length}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            pageSize={AUXILIARY_PAGE_SIZE}
+            onPageChange={setCurrentPage}
+          />
+        </div>
+      </div>
     </div>
   );
 }

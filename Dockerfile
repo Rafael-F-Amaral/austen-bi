@@ -21,15 +21,17 @@ ENV VITE_ALLOWED_SSO_ORIGINS=$VITE_ALLOWED_SSO_ORIGINS
 # Run Vite build
 RUN npm run build
 
-# Stage 2: Serve static files with Nginx
-FROM nginx:alpine
+# Stage 2: Serve static files with unprivileged Nginx (non-root)
+FROM nginxinc/nginx-unprivileged:alpine
 
 # Copy custom nginx configuration (supports SPA client-side routing & iframe SSO)
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Copy compiled files from builder stage
-COPY --from=builder /app/dist /usr/share/nginx/html
+COPY --from=builder --chown=nginx:nginx /app/dist /usr/share/nginx/html
 
-EXPOSE 80
+USER nginx
+
+EXPOSE 8080
 
 CMD ["nginx", "-g", "daemon off;"]

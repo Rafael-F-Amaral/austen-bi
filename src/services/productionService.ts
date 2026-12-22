@@ -14,7 +14,7 @@ const AUXILIARY_OPERATIONS_COLUMNS =
 
 export async function fetchCadenciaOverviewRecords(): Promise<ProductionCadenciaRecord[]> {
   return fetchAllRecords<ProductionCadenciaRecord>(
-    'analise_cadencia_producao',
+    'austen_bi_cadencia_producao',
     (q) => q.select(CADENCIA_OVERVIEW_COLUMNS).eq('ano', PRODUCTION_YEAR),
     'cadencia_2026_overview'
   );
@@ -22,7 +22,7 @@ export async function fetchCadenciaOverviewRecords(): Promise<ProductionCadencia
 
 export async function fetchOperatorPerformanceRecords(): Promise<ProductionCadenciaRecord[]> {
   return fetchAllRecords<ProductionCadenciaRecord>(
-    'analise_cadencia_producao',
+    'austen_bi_cadencia_producao',
     (q) => q.select(OPERATOR_PERFORMANCE_COLUMNS).eq('ano', PRODUCTION_YEAR),
     'cadencia_2026_operator'
   );
@@ -30,7 +30,7 @@ export async function fetchOperatorPerformanceRecords(): Promise<ProductionCaden
 
 export async function fetchAuxiliaryOperationsRecords(): Promise<AuxiliaryRecord[]> {
   const records = await fetchAllRecords<ProductionCadenciaRecord>(
-    'analise_cadencia_producao',
+    'austen_bi_cadencia_producao',
     (q) => q.select(AUXILIARY_OPERATIONS_COLUMNS).eq('ano', PRODUCTION_YEAR),
     'cadencia_2026_auxiliary'
   );

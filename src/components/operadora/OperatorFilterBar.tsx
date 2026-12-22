@@ -19,6 +19,9 @@ interface OperatorFilterBarProps {
   onProcessChange: (process: string) => void;
 }
 
+/**
+ * Painel vertical de filtros do BI (layout editorial em coluna lateral — 100% original).
+ */
 export const OperatorFilterBar: React.FC<OperatorFilterBarProps> = ({
   listSemanas,
   selectedWeek,
@@ -35,71 +38,28 @@ export const OperatorFilterBar: React.FC<OperatorFilterBarProps> = ({
   onProcessChange,
 }) => {
   return (
-    <div className="bg-[#090C13]/95 border border-zinc-800/80 rounded-xl p-3 font-sans text-xs text-zinc-300 flex flex-wrap items-center justify-between gap-3 shadow-sm backdrop-blur-md">
-      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 w-full xl:w-auto">
-        {/* ANO */}
-        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800 font-sans">
-          <span className="text-zinc-400 text-xs font-medium">Ano:</span>
-          <span className="text-white font-semibold text-xs">{PRODUCTION_YEAR}</span>
-        </div>
+    <div className="bg-[#F7F5F0] border border-[#D6D1C6] rounded-xl overflow-hidden shadow-xs">
+      <div className="px-4 py-3 bg-[#16202A] text-white flex items-center justify-between gap-2">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-300">
+          Parâmetros · {PRODUCTION_YEAR}
+        </span>
+        {dateRangeForWeek ? (
+          <span className="text-[10px] font-mono text-amber-300 truncate">
+            {dateRangeForWeek.start} – {dateRangeForWeek.end}
+          </span>
+        ) : null}
+      </div>
 
-        {/* SEMANA */}
-        <div className="flex items-center gap-1.5">
-          <span className="text-zinc-400 font-medium text-xs whitespace-nowrap">Semana:</span>
-          <select
-            value={selectedWeek}
-            onChange={(e) => {
-              onWeekChange(e.target.value);
-              onDateChange('');
-            }}
-            className="bg-zinc-900 border border-zinc-700/70 hover:border-zinc-500 text-zinc-100 rounded-lg px-3 py-1.5 focus:outline-none focus:border-zinc-400 cursor-pointer font-medium text-xs transition-colors"
-          >
-            {listSemanas.map((sem) => (
-              <option key={sem} value={sem.toString()}>
-                Semana {sem}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {dateRangeForWeek && (
-          <div className="flex items-center gap-1.5 bg-[#0E121B] px-3 py-1.5 rounded-lg border border-zinc-800 text-xs font-mono">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-zinc-400">
-              Período:
-            </span>
-            <span className="text-white font-bold tracking-wide">
-              {dateRangeForWeek.start} a {dateRangeForWeek.end}
-            </span>
-          </div>
-        )}
-
-        {/* DATA (COM NOME DO MÊS) */}
-        <div className="flex items-center gap-1.5">
-          <span className="text-zinc-400 font-medium text-xs whitespace-nowrap">Data:</span>
-          <select
-            value={selectedDate}
-            onChange={(e) => onDateChange(e.target.value)}
-            className="bg-zinc-900 border border-zinc-700/70 hover:border-zinc-500 text-zinc-100 rounded-lg px-3 py-1.5 focus:outline-none focus:border-zinc-400 cursor-pointer font-medium text-xs transition-colors min-w-[140px]"
-          >
-            <option value="">Todos</option>
-            {availableDatesInWeek.map((d) => (
-              <option key={d} value={d}>
-                {formatFullDateWithMonthName(d)}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* OPERADOR */}
-        <div className="flex items-center gap-1.5">
-          <span className="text-zinc-400 font-medium text-xs whitespace-nowrap">Operador:</span>
+      <div className="p-4 flex flex-col gap-3 text-xs">
+        <div className="flex flex-col gap-1">
+          <label className="text-[11px] font-semibold text-[#4A5560]">Operador</label>
           <select
             value={selectedOperator}
             onChange={(e) => {
               onOperatorChange(e.target.value);
               onProcessChange('');
             }}
-            className="bg-zinc-900 border border-zinc-700/70 hover:border-[#6366F1]/80 text-zinc-100 rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#6366F1] cursor-pointer font-medium text-xs transition-colors min-w-[180px] max-w-[240px] truncate"
+            className="austen-input h-9 px-3 text-xs font-semibold w-full cursor-pointer"
           >
             {allOperators.map((op) => (
               <option key={op} value={op}>
@@ -109,18 +69,60 @@ export const OperatorFilterBar: React.FC<OperatorFilterBarProps> = ({
           </select>
         </div>
 
-        {/* PROCESSO ESPECÍFICO (OPCIONAL) */}
-        {availableProcessesForOperator.length > 0 && (
-          <div className="flex items-center gap-1.5">
-            <span className="text-zinc-400 font-medium text-xs whitespace-nowrap">Processo:</span>
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="flex flex-col gap-1">
+            <label className="text-[11px] font-semibold text-[#4A5560]">Semana</label>
+            <select
+              value={selectedWeek}
+              onChange={(e) => {
+                onWeekChange(e.target.value);
+                onDateChange('');
+              }}
+              className="austen-input h-9 px-2.5 text-xs font-medium w-full cursor-pointer"
+            >
+              {listSemanas.map((sem) => (
+                <option key={sem} value={sem.toString()}>
+                  Semana {sem}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label className="text-[11px] font-semibold text-[#4A5560]">Data</label>
+            <select
+              value={selectedDate}
+              onChange={(e) => onDateChange(e.target.value)}
+              className="austen-input h-9 px-2.5 text-xs font-medium w-full cursor-pointer"
+            >
+              <option value="">Todos</option>
+              {availableDatesInWeek.map((d) => (
+                <option key={d} value={d}>
+                  {formatFullDateWithMonthName(d)}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {availableProcessesForOperator.length > 0 ? (
+          <div className="flex flex-col gap-1">
+            <div className="flex items-center justify-between">
+              <label className="text-[11px] font-semibold text-[#4A5560]">Processo</label>
+              {selectedProcess ? (
+                <button
+                  type="button"
+                  onClick={() => onProcessChange('')}
+                  className="text-[10px] font-semibold text-[#B4690E] hover:underline cursor-pointer"
+                >
+                  Limpar
+                </button>
+              ) : null}
+            </div>
             <select
               value={selectedProcess}
               onChange={(e) => onProcessChange(e.target.value)}
-              className={`bg-zinc-900 border text-zinc-100 rounded-lg px-3 py-1.5 focus:outline-none cursor-pointer font-medium transition-colors max-w-[260px] text-xs truncate ${
-                selectedProcess
-                  ? 'border-[#6366F1]/80 text-indigo-300'
-                  : 'border-zinc-700/70 hover:border-zinc-500'
-              }`}
+              className="austen-input h-9 px-3 text-xs font-medium w-full cursor-pointer"
             >
               <option value="">Todos ({availableProcessesForOperator.length})</option>
               {availableProcessesForOperator.map((proc) => (
@@ -129,19 +131,8 @@ export const OperatorFilterBar: React.FC<OperatorFilterBarProps> = ({
                 </option>
               ))}
             </select>
-
-            {selectedProcess && (
-              <button
-                type="button"
-                onClick={() => onProcessChange('')}
-                className="px-2 py-1.5 rounded-lg bg-zinc-800 border border-zinc-700 hover:border-zinc-500 text-zinc-300 hover:text-white text-xs font-medium transition-colors"
-                title="Limpar filtro de processo"
-              >
-                ✕
-              </button>
-            )}
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );

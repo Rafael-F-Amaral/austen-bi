@@ -31,21 +31,21 @@ const DailyAuxiliaryTooltip: React.FC<RechartsTooltipProps<AuxiliaryDailyChartPo
   }
   const d = payload[0].payload;
   return (
-    <div className="bg-[#0B0F17] border border-zinc-700/90 rounded-lg p-2.5 text-xs font-mono shadow-2xl">
-      <div className="font-bold text-zinc-200 border-b border-zinc-800 pb-1 mb-1.5">
+    <div className="bg-[#F7F5F0] border border-[#D6D1C6] rounded-lg p-2.5 text-xs font-mono shadow-sm">
+      <div className="font-bold text-[#1E293B] border-b border-[#D6D1C6] pb-1 mb-1.5">
         {d.dataFormatted}
       </div>
-      <div className="text-zinc-300 flex items-center justify-between gap-4">
+      <div className="text-[#334155] flex items-center justify-between gap-4">
         <span>Produção:</span>
         <span className="font-bold text-[#818CF8]">{d.pecas.toLocaleString('pt-BR')} pçs</span>
       </div>
-      <div className="text-zinc-400 flex items-center justify-between gap-4 mt-0.5">
+      <div className="text-[#64748B] flex items-center justify-between gap-4 mt-0.5">
         <span>Média Diária:</span>
         <span className="font-bold text-sky-400">{d.mediaDiaria.toLocaleString('pt-BR')} pçs</span>
       </div>
-      <div className="text-zinc-400 flex items-center justify-between gap-4 mt-0.5">
+      <div className="text-[#64748B] flex items-center justify-between gap-4 mt-0.5">
         <span>Ritmo:</span>
-        <span className="font-bold text-zinc-200">{d.pph} pçs/h</span>
+        <span className="font-bold text-[#1E293B]">{d.pph} pçs/h</span>
       </div>
     </div>
   );
@@ -60,21 +60,21 @@ const ModelAuxiliaryTooltip: React.FC<RechartsTooltipProps<AuxiliaryModelChartPo
   }
   const d = payload[0].payload;
   return (
-    <div className="bg-[#0B0F17] border border-zinc-700/90 rounded-lg p-2.5 text-xs font-mono shadow-2xl">
-      <div className="font-bold text-zinc-200 border-b border-zinc-800 pb-1 mb-1.5">
+    <div className="bg-[#F7F5F0] border border-[#D6D1C6] rounded-lg p-2.5 text-xs font-mono shadow-sm">
+      <div className="font-bold text-[#1E293B] border-b border-[#D6D1C6] pb-1 mb-1.5">
         {d.modelo}
       </div>
-      <div className="text-zinc-300 flex items-center justify-between gap-4">
+      <div className="text-[#334155] flex items-center justify-between gap-4">
         <span>Produção:</span>
         <span className="font-bold text-[#818CF8]">{d.pecas.toLocaleString('pt-BR')} pçs</span>
       </div>
-      <div className="text-zinc-400 flex items-center justify-between gap-4 mt-0.5">
+      <div className="text-[#64748B] flex items-center justify-between gap-4 mt-0.5">
         <span>Horas:</span>
         <span className="font-bold text-sky-400">{d.horas.toFixed(1)}h</span>
       </div>
-      <div className="text-zinc-400 flex items-center justify-between gap-4 mt-0.5">
+      <div className="text-[#64748B] flex items-center justify-between gap-4 mt-0.5">
         <span>Ritmo:</span>
-        <span className="font-bold text-zinc-200">{d.pph} pçs/h</span>
+        <span className="font-bold text-[#1E293B]">{d.pph} pçs/h</span>
       </div>
     </div>
   );
@@ -88,10 +88,10 @@ export const AuxiliaryCharts: React.FC<AuxiliaryChartsProps> = ({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
       {/* GRÁFICO 1: EVOLUÇÃO DIÁRIA DA PRODUÇÃO AUXILIAR */}
-      <div className="p-4 sm:p-5 bg-[#090C13] border border-zinc-800/80 rounded-xl relative overflow-hidden">
+      <div className="p-4 sm:p-5 bg-[#F7F5F0] border border-[#D6D1C6] rounded-xl relative overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h3 className="text-sm font-mono font-bold uppercase tracking-wider text-zinc-200">
+            <h3 className="text-sm font-mono font-bold uppercase tracking-wider text-[#1E293B]">
               Volume Diário // Operações Auxiliares
             </h3>
             <p className="text-[11px] font-mono text-zinc-500 mt-0.5">
@@ -99,10 +99,10 @@ export const AuxiliaryCharts: React.FC<AuxiliaryChartsProps> = ({
             </p>
           </div>
           <div className="flex items-center gap-3 text-[11px] font-mono">
-            <span className="flex items-center gap-1.5 text-zinc-300">
+            <span className="flex items-center gap-1.5 text-[#334155]">
               <span className="w-2.5 h-2.5 rounded-sm bg-[#6366F1]" /> Produção
             </span>
-            <span className="flex items-center gap-1.5 text-zinc-400">
+            <span className="flex items-center gap-1.5 text-[#64748B]">
               <span className="w-2.5 h-0.5 bg-sky-400" /> Média Diária
             </span>
           </div>
@@ -148,10 +148,10 @@ export const AuxiliaryCharts: React.FC<AuxiliaryChartsProps> = ({
       </div>
 
       {/* GRÁFICO 2: DISTRIBUIÇÃO POR MODELOS DE PROCESSO (COM SCROLL VERTICAL) */}
-      <div className="p-4 sm:p-5 bg-[#090C13] border border-zinc-800/80 rounded-xl relative overflow-hidden flex flex-col">
+      <div className="p-4 sm:p-5 bg-[#F7F5F0] border border-[#D6D1C6] rounded-xl relative overflow-hidden flex flex-col">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-sm font-mono font-bold uppercase tracking-wider text-zinc-200">
+            <h3 className="text-sm font-mono font-bold uppercase tracking-wider text-[#1E293B]">
               Distribuição // Modelos de Processo
             </h3>
             <p className="text-[11px] font-mono text-zinc-500 mt-0.5">

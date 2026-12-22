@@ -13,6 +13,9 @@ interface CadenciaFilterBarProps {
   onDateChange: (date: string) => void;
 }
 
+/**
+ * Painel vertical de recorte temporal da cadência (Editorial Stone + Deep Petrol).
+ */
 export const CadenciaFilterBar: React.FC<CadenciaFilterBarProps> = ({
   listSemanas,
   selectedWeek,
@@ -23,21 +26,28 @@ export const CadenciaFilterBar: React.FC<CadenciaFilterBarProps> = ({
   onDateChange,
 }) => {
   return (
-    <div className="bg-[#090C13]/95 border border-zinc-800/80 rounded-xl p-3 font-sans text-xs text-zinc-300 flex flex-wrap items-center justify-between gap-3 shadow-sm backdrop-blur-md">
-      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 w-full xl:w-auto">
-        {/* ANO */}
-        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800 font-sans">
-          <span className="text-zinc-400 text-xs font-medium">Ano:</span>
-          <span className="text-white font-semibold text-xs">{PRODUCTION_YEAR}</span>
-        </div>
+    <div className="bg-[#F7F5F0] border border-[#D6D1C6] rounded-xl overflow-hidden shadow-xs">
+      <div className="px-4 py-3 bg-[#16202A] text-white flex items-center justify-between gap-2">
+        <span className="text-xs font-medium text-slate-200">
+          Recorte temporal · {PRODUCTION_YEAR}
+        </span>
+        {dateRangeForWeek ? (
+          <span className="text-[11px] font-mono text-amber-300 tabular-nums truncate">
+            {dateRangeForWeek.start} – {dateRangeForWeek.end}
+          </span>
+        ) : null}
+      </div>
 
-        {/* SEMANA */}
-        <div className="flex items-center gap-1.5">
-          <span className="text-zinc-400 font-medium text-xs whitespace-nowrap">Semana:</span>
+      <div className="p-4 flex flex-col gap-3.5 text-xs">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="cadencia-week-select" className="text-xs font-medium text-[#4A5560]">
+            Semana produtiva
+          </label>
           <select
+            id="cadencia-week-select"
             value={selectedWeek}
             onChange={(e) => onWeekChange(e.target.value)}
-            className="bg-zinc-900 border border-zinc-700/70 hover:border-zinc-500 text-zinc-100 rounded-lg px-3 py-1.5 focus:outline-none focus:border-zinc-400 cursor-pointer font-medium text-xs transition-colors"
+            className="austen-input h-9 px-3 text-xs font-medium text-[#182026] w-full cursor-pointer"
           >
             {listSemanas.map((sem) => (
               <option key={sem} value={sem.toString()}>
@@ -47,26 +57,28 @@ export const CadenciaFilterBar: React.FC<CadenciaFilterBarProps> = ({
           </select>
         </div>
 
-        {dateRangeForWeek && (
-          <div className="flex items-center gap-1.5 bg-[#0E121B] px-3 py-1.5 rounded-lg border border-zinc-800 text-xs font-mono">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-zinc-400">
-              Período:
-            </span>
-            <span className="text-white font-bold tracking-wide">
-              {dateRangeForWeek.start} a {dateRangeForWeek.end}
-            </span>
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="cadencia-date-select" className="text-xs font-medium text-[#4A5560]">
+              Dia específico
+            </label>
+            {selectedDate ? (
+              <button
+                type="button"
+                onClick={() => onDateChange('')}
+                className="text-[11px] font-medium text-[#B4690E] hover:underline cursor-pointer"
+              >
+                Limpar
+              </button>
+            ) : null}
           </div>
-        )}
-
-        {/* DATA (COM NOME DO MÊS) */}
-        <div className="flex items-center gap-1.5">
-          <span className="text-zinc-400 font-medium text-xs whitespace-nowrap">Data:</span>
           <select
+            id="cadencia-date-select"
             value={selectedDate}
             onChange={(e) => onDateChange(e.target.value)}
-            className="bg-zinc-900 border border-zinc-700/70 hover:border-zinc-500 text-zinc-100 rounded-lg px-3 py-1.5 focus:outline-none focus:border-zinc-400 cursor-pointer font-medium text-xs transition-colors min-w-[140px]"
+            className="austen-input h-9 px-3 text-xs font-medium text-[#182026] w-full cursor-pointer"
           >
-            <option value="">Todos</option>
+            <option value="">Toda a semana</option>
             {availableDatesInWeek.map((d) => (
               <option key={d} value={d}>
                 {formatFullDateWithMonthName(d)}
