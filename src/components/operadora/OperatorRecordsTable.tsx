@@ -17,51 +17,56 @@ export const OperatorRecordsTable: React.FC<OperatorRecordsTableProps> = ({
   loteChronologicalMap,
 }) => {
   return (
-    <div className="w-full bg-[#F7F5F0] border border-[#D6D1C6] rounded-xl shadow-sm overflow-hidden flex flex-col font-sans text-xs">
-      <div className="bg-[#F7F5F0] border-b border-[#D6D1C6] px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <User className="w-4 h-4 text-[#818CF8]" />
-          <h4 className="font-bold text-[#182026] text-xs uppercase tracking-wider font-sans">
-            Registros de Produção // {selectedOperator}
-          </h4>
+    <div className="w-full bg-[#F7F5F0] border border-[#B7B0A2] rounded-2xl shadow-sm overflow-hidden flex flex-col font-sans text-xs">
+      {/* Cabeçalho em Petróleo Profundo */}
+      <div className="bg-[#16202A] text-white px-5 py-3.5 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="size-7 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+            <User className="w-4 h-4 text-[#F5C06A]" />
+          </span>
+          <div className="min-w-0">
+            <h4 className="font-semibold text-white text-sm tracking-tight truncate">
+              Registros de produção — {selectedOperator}
+            </h4>
+          </div>
         </div>
-        <span className="text-zinc-500 font-mono text-xs">
-          {records.length} registros no período
+        <span className="text-[#CBD5E1] text-xs font-medium bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full shrink-0 tabular-nums">
+          {records.length} {records.length === 1 ? 'registro' : 'registros'}
         </span>
       </div>
 
-      <div className="overflow-x-auto max-h-[380px] overflow-y-auto custom-scrollbar">
+      <div className="overflow-x-auto max-h-[420px] overflow-y-auto custom-scrollbar">
         <table className="w-full text-left border-collapse font-sans">
-          <thead className="sticky top-0 z-20 bg-[#F7F5F0] border-b-2 border-[#D6D1C6] text-[#64748B] select-none shadow-sm">
-            <tr>
-              <th className="px-4 py-2.5 text-[11px] uppercase tracking-wider font-bold text-[#334155] border-r border-[#D6D1C6]">
+          <thead className="sticky top-0 z-20 select-none border-b-2 border-[#B7B0A2]">
+            <tr className="text-[11px] font-semibold text-[#182026]">
+              <th className="px-4 py-3 bg-[#E2DED4] border-r border-[#C2BCB0] whitespace-nowrap">
                 Data
               </th>
-              <th className="px-4 py-2.5 text-[11px] uppercase tracking-wider font-bold text-[#334155] border-r border-[#D6D1C6]">
+              <th className="px-4 py-3 bg-[#E2DED4] border-r border-[#C2BCB0] whitespace-nowrap">
                 Horário
               </th>
-              <th className="px-4 py-2.5 text-[11px] uppercase tracking-wider font-bold text-[#334155] border-r border-[#D6D1C6]">
+              <th className="px-4 py-3 bg-[#E2DED4] border-r border-[#C2BCB0]">
                 Processo / Operação
               </th>
-              <th className="px-3 py-2.5 text-[11px] uppercase tracking-wider font-bold text-[#334155] border-r border-[#D6D1C6] text-center w-24">
+              <th className="px-3 py-3 bg-[#DCE6EE] text-[#1E3A5F] border-r border-[#B9CAD8] text-center w-20 whitespace-nowrap">
                 Lote
               </th>
-              <th className="px-3 py-2.5 text-[11px] uppercase tracking-wider font-bold text-[#334155] border-r border-[#D6D1C6] text-right w-28">
+              <th className="px-3 py-3 bg-[#E2DED4] border-r border-[#C2BCB0] text-right w-28 whitespace-nowrap">
                 Duração
               </th>
-              <th className="px-3 py-2.5 text-[11px] uppercase tracking-wider font-bold text-[#334155] border-r border-[#D6D1C6] text-right w-32">
+              <th className="px-3 py-3 bg-[#DCE8D8] text-[#234118] border-r border-[#B8CCB1] text-right w-32 whitespace-nowrap">
                 Produção
               </th>
-              <th className="px-4 py-2.5 text-[11px] uppercase tracking-wider font-bold text-[#1E293B] text-right w-32 bg-[#F7F5F0]">
+              <th className="px-4 py-3 bg-[#EFE0C7] text-[#6B3D06] text-right w-32 whitespace-nowrap">
                 Ritmo (PPH)
               </th>
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-zinc-800/80">
+          <tbody className="divide-y divide-[#D6D1C6]">
             {records.length === 0 ? (
               <tr>
-                <td colSpan={7} className="py-12 text-center text-zinc-500 font-sans">
+                <td colSpan={7} className="py-12 text-center text-[#5B6670] font-sans">
                   Nenhum registro de produção encontrado para {selectedOperator} no período selecionado.
                 </td>
               </tr>
@@ -91,50 +96,62 @@ export const OperatorRecordsTable: React.FC<OperatorRecordsTableProps> = ({
                 return (
                   <tr
                     key={rowKey}
-                    className={`transition-colors duration-150 select-none ${
+                    className={`transition-colors duration-100 select-none ${
                       isEven
-                        ? 'bg-[#F7F5F0] hover:bg-[#E5E1D8] text-[#334155]'
-                        : 'bg-[#F7F5F0] hover:bg-[#E5E1D8] text-[#334155]'
+                        ? 'bg-[#FCFBF8] hover:bg-[#E5E0D5]'
+                        : 'bg-[#F0ECE2] hover:bg-[#E5E0D5]'
                     }`}
                   >
                     {/* Data */}
-                    <td className="px-4 py-2.5 border-r border-[#D6D1C6] font-mono text-[#334155] whitespace-nowrap">
+                    <td className="px-4 py-2.5 border-r border-[#D6D1C6] font-mono text-[11px] font-medium text-[#182026] whitespace-nowrap tabular-nums">
                       {formatFullDateWithMonthName(rawDate)}
                     </td>
 
                     {/* Horário */}
-                    <td className="px-4 py-2.5 border-r border-[#D6D1C6] font-mono text-[#64748B] whitespace-nowrap">
+                    <td className="px-4 py-2.5 border-r border-[#D6D1C6] font-mono text-[11px] text-[#475569] whitespace-nowrap tabular-nums">
                       {horaInicio} → {horaTermino}
                     </td>
 
                     {/* Processo */}
                     <td
-                      className="px-4 py-2.5 border-r border-[#D6D1C6] font-medium text-[#182026] max-w-[280px] truncate"
+                      className="px-4 py-2.5 border-r border-[#D6D1C6] font-semibold text-[#182026] max-w-[280px] truncate"
                       title={item.operacao_nome ?? undefined}
                     >
                       {item.operacao_nome}
                     </td>
 
-                    {/* Lote (cronológico 1 a 49) */}
-                    <td className="px-3 py-2.5 border-r border-[#D6D1C6] text-center font-mono text-[#334155]">
+                    {/* Lote (coluna azul mineral) */}
+                    <td
+                      className={`px-3 py-2.5 border-r border-[#C9D6E0] text-center font-mono font-bold text-[#1E3A5F] tabular-nums ${
+                        isEven ? 'bg-[#EEF3F7]' : 'bg-[#E4ECF2]'
+                      }`}
+                    >
                       {loteNum}
                     </td>
 
                     {/* Duração */}
-                    <td className="px-3 py-2.5 border-r border-[#D6D1C6] text-right font-mono text-[#334155]">
+                    <td className="px-3 py-2.5 border-r border-[#D6D1C6] text-right font-mono text-[11px] text-[#334155] tabular-nums">
                       {formatHumanTime(tempoDecimal)}
                     </td>
 
-                    {/* Produção */}
-                    <td className="px-3 py-2.5 border-r border-[#D6D1C6] text-right font-mono font-bold text-[#182026]">
+                    {/* Produção (coluna verde floresta) */}
+                    <td
+                      className={`px-3 py-2.5 border-r border-[#C6D6BF] text-right font-mono font-bold text-[#234118] tabular-nums ${
+                        isEven ? 'bg-[#EEF4EB]' : 'bg-[#E4EDE0]'
+                      }`}
+                    >
                       {pecas.toLocaleString('pt-BR')}{' '}
-                      <span className="text-[10px] text-zinc-500 font-normal">pçs</span>
+                      <span className="text-[10px] text-[#4A6B3F] font-normal">pçs</span>
                     </td>
 
-                    {/* Ritmo PPH */}
-                    <td className="px-4 py-2.5 text-right font-mono font-black text-[#182026] text-xs bg-[#F7F5F0]">
+                    {/* Ritmo PPH (coluna ocre BI) */}
+                    <td
+                      className={`px-4 py-2.5 text-right font-mono font-extrabold text-[#7C4708] text-xs tabular-nums ${
+                        isEven ? 'bg-[#F8F0E1]' : 'bg-[#F1E6D2]'
+                      }`}
+                    >
                       {pph.toLocaleString('pt-BR')}{' '}
-                      <span className="text-[10px] text-zinc-500 font-normal">pçs/h</span>
+                      <span className="text-[10px] text-[#9A6520] font-normal">pçs/h</span>
                     </td>
                   </tr>
                 );
