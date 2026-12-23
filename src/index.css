@@ -8,10 +8,10 @@
   --font-gugi: "Gugi", cursive;
 }
 
-/* Base scrollbar styles styled beautifully inside our palette */
+/* Base scrollbar styles aligned with Editorial Stone palette */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #6366F1 rgba(0, 0, 0, 0.1);
+  scrollbar-color: #B8B2A5 transparent;
 }
 
 ::-webkit-scrollbar {
@@ -24,12 +24,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #6366F1;
-  border-radius: 3px;
+  background: #B8B2A5;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #4F46E5;
+  background: #968F81;
 }
 
 /* Custom dark scrollbar utility */
